@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Robot chemical mapping | Yesselman Lab</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A Yesselman Lab project led by Justin Leong: teaching an Opentrons Flex to do DMS chemical mapping of RNA, 48 samples at a time.">
+<meta name="theme-color" content="#07090e"><link rel="icon" href="m/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
+<link rel="stylesheet" href="site.css"></head><body>
+<canvas id="grid" aria-hidden="true"></canvas>
+<a class="skip" href="#project">Skip to the page</a>
+<nav id="nav" aria-label="Sections"><a class="brand" href="#top"><img src="m/icon.svg" alt="" width="44" height="44"><span><b>Yesselman Lab</b><small>Robot chemical mapping</small></span></a>
+<div id="menu"><a href="#project">Project</a><a href="#walk">3D lab</a><a href="#steps">Steps</a><a href="#ran">Progress</a><a href="#broke">Fixes</a><a href="#next">Next</a><a href="#line">The line</a><a href="#film">Film</a><a href="#contact">Contact</a></div>
+<button id="mode" aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 010 17z" fill="currentColor"/></svg></button></nav>
+
+<header class="top" id="top"><div class="intro"><a class="logo" href="https://yesselmanlab.com" aria-label="Yesselman Lab website"><img class="d" src="m/logo_dark.svg" alt="Yesselman Lab"><img class="l" src="m/logo_light.svg" alt="Yesselman Lab"></a>
+<h1>Teaching a robot to map RNA</h1>
+<p class="lead">DMS chemical mapping shows which bases of an RNA are open. By hand it's a lot of careful pipetting. We're teaching a robot to do it, 48 samples at a time.</p>
+<div class="by"><img src="m/justin.jpg" width="60" height="60" alt="Justin Leong"><p><b>Led and built by <a href="https://justinleongzh-dms.github.io">Justin Leong</a></b><br>PhD student in the Yesselman Lab, University of Nebraska–Lincoln</p></div></div>
+<div id="cmp"><img src="m/photo.jpg" alt="Photo of our Opentrons Flex on the bench by the window"><img src="m/render.jpg" alt="Computer rendering of the same robot from the same place"><input type="range" min="0" max="1000" value="500" aria-label="Slide between the photo and the rendering"><i><em>Drag me</em></i><span class="tag l">Our robot, a photo</span><span class="tag r">The same robot, rendered</span></div></header>
+
+<main>
+<section id="project" class="solid"><div class="w pro"><div><h2>What this project is</h2>
+<p>RNA folds into shapes, and the shape decides what it can do. In the Yesselman Lab we measure those shapes with DMS, a small chemical that marks the letters A and C when they aren't paired. Sequencing then shows where the marks are.</p>
+<p>It works well, but it's slow. By hand, one experiment is about nine hours of bench work over two days, and every sample is pipetted many times. A tired hand is a source of error.</p>
+<p>So I'm teaching the lab's Opentrons Flex to do it. It handles 48 samples together and makes every move the same way each time. Three of its five steps have now run from start to end on water.</p></div>
+<figure><img src="m/deck.jpg" width="1600" height="1200" loading="lazy" alt="The deck of our robot from above, with a thermocycler, yellow and purple tip boxes, plates and a magnet"><figcaption>Our robot's deck from above. Everything one run needs sits here.</figcaption></figure></div></section>
+
+<section id="walk"><div class="w"><h2>Run the whole line yourself</h2><p class="lead">This is the whole lab we have in mind, drawn in 3D. Press play and 48 RNA samples go in on the left. Drag to look around, click a machine to read about it, or pick one well, like A1 or C2, and follow it to the sequencer.</p></div>
+<div id="w-top"><div id="w-stage"><canvas id="w-gl" aria-hidden="true"></canvas><canvas id="w-over" role="img" aria-label="A 3D ink drawing of the row of lab robots"></canvas>
+<div id="w-tags"></div><p id="w-cap" aria-live="polite"></p><p id="w-wait">Drawing the lab…</p><p id="w-sorry">This browser can't draw the 3D lab. Try a current version of Chrome, Safari, Edge or Firefox.</p>
+<button id="w-start">Run all 48 samples</button>
+<div id="w-view"><button id="w-home" hidden>Film view</button><button id="w-all" hidden>Whole line</button><button id="w-out" aria-label="Zoom out">−</button><button id="w-in" aria-label="Zoom in">+</button></div>
+<aside id="w-card" hidden aria-label="About this machine"><button id="w-cardClose" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="w-cardBody"></div></aside></div>
+<div id="w-bar"><button id="w-play" aria-label="Play"></button><button id="w-sound" aria-pressed="false" aria-label="Sound" title="Sound off"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button><div id="w-steps"></div><button id="w-follow">Follow a sample</button>
+<div id="w-picker" hidden><p>Pick a well. A red flag stays on that sample all the way to the sequencer.</p><div id="w-wells"></div><button id="w-stop" hidden>Stop following</button></div></div></div>
+<audio id="w-music" preload="none" src="m/sound.mp4"></audio></section>
+
+<section id="steps" class="solid"><div class="w"><h2>What happens to 48 samples</h2><p class="lead">The same run, seen from the RNA. Every picture is a rendering, and the label says how far the real robot is.</p><div class="steps"><div id="screen"></div><ol id="list"></ol></div></div></section>
+
+<section id="ran"><div class="w"><h2>Three of five steps have run on water</h2>
+<div class="nums"><div><b>48</b><span>samples in the full water runs of steps 1 and 2</span></div><div><b>11 min</b><span>step 1, DMS modification, 21 December</span></div><div><b>79.5 min</b><span>step 2, RNA clean-up, 23 December</span></div><div><b>8</b><span>samples in the first run of step 3, copying into DNA, 28 December</span></div></div>
+<div class="two"><figure><video src="m/real1.mp4" muted loop playsinline preload="none"></video><figcaption>Step 1, filmed at the robot: the 8-channel pipette goes back and forth for all six columns.</figcaption></figure><figure><video src="m/real2.mp4" muted loop playsinline preload="none"></video><figcaption>Step 2: the gripper carries the sample plate. All seven moves were clean the first time.</figcaption></figure></div>
+<div class="five"><div>DMS modification<small>ran on water</small></div><div>RNA clean-up<small>ran on water</small></div><div>Copy into DNA<small>ran on water, 8 samples</small></div><div class="no">DNA clean-up<small>simulated</small></div><div class="no">PCR set-up<small>simulated</small></div></div>
+<p style="margin-top:36px">Only water so far. No RNA, DMS or beads until all five steps pass and the robot matches a person's hands.</p></div></section>
+
+<section id="broke" class="solid"><div class="w"><h2>What broke, and how we fixed it</h2><p class="lead">This is why we start with water: each of these could have cost real samples.</p>
+<div class="fix"><video src="m/real3.mp4" muted loop playsinline preload="none"></video><dl>
+<dt>The tubes came up with the tips</dt><dd>On 17 December the big pipette pushed so deep into a strip of tubes that it lifted the strip out. We raised the tips to 12 mm. On 21 December both strips stayed down, and what they held was within 0.5% of the target.</dd>
+<dt>Some tips drew nothing</dt><dd>The script went to 0 mm, so tips sat flat on the bottom and sealed themselves. They now stop at 1 mm, or 0.5 mm for the last draw.</dd>
+<dt>The pipette missed its tips</dt><dd>It landed slightly to the right of them. We moved the rack position 0.7 mm to the left, recalibrated the pipette, and checked it again without liquid.</dd>
+<dt>A mixing speed of 36,096 µL per second</dt><dd>Found by reading the script before it ran. It's 57 now.</dd>
+<dt>DMS has to stop on time</dt><dd>The script counted the time between columns twice. After the fix, every column stopped after 351 to 362 seconds. The target is six minutes.</dd></dl></div></div></section>
+
+<section id="next" class="solid" style="padding-top:0"><div class="w"><h2>What comes next</h2><ol>
+<li><h3>Steps 3, 4 and 5 on water</h3><p>Copying the RNA into DNA has run with 8 samples, without the two-hour heating. Next it runs with the heating, and then with 48.</p></li>
+<li><h3>The robot against a person</h3><p>The same RNA, by hand and by robot, side by side. The robot has to match before it gets real samples.</p></li>
+<li><h3>Real RNA</h3><p>Then full chemical mapping runs, and after that titrations: the same RNA with more and more of a small molecule.</p></li>
+<li><h3>The rest of the line</h3><p>Gel, column clean-up, measuring and pooling are still done by hand. The machines for them exist, but we don't have them yet. Here is how they would fit together.</p></li></ol></div></section>
+
+<section id="line"><div class="w"><h2>One bench, from RNA to data</h2><p class="lead">This is what we're building toward. The first and last machines are ours. Pick any machine to see what it would take over from our hands.</p></div>
+<div id="view"><img src="m/line.jpg" alt="The whole line on one bench: Opentrons Flex, Hamilton STAR, robot arm, plate centrifuge, plate reader and NextSeq"><div id="dots"></div></div>
+<div class="w"><div id="pick"></div><div id="say"></div></div></section>
+
+<section id="film"><div class="w"><h2>The whole story in one minute</h2><p class="lead">It starts with our own robot, filmed in the lab. The rest is rendered. Turn the sound on.</p><video src="m/film.mp4" poster="m/poster.jpg" controls playsinline preload="none"></video></div></section>
+
+<section id="contact"><div class="w con"><img src="m/justin.jpg" width="480" height="480" loading="lazy" alt="Justin Leong"><div><h2>Get in touch</h2>
+<p class="lead">I'm Justin Leong, a first-year Chemistry PhD student in the Yesselman Lab. I lead this project and built this website. Ask me about the robot, DMS or RNA.</p>
+<div class="links"><a href="mailto:jleong3@huskers.unl.edu"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>jleong3@huskers.unl.edu</a><a href="https://justinleongzh-dms.github.io"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>My website</a><a href="https://www.linkedin.com/in/justin-zhi-hong-leong/"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-3.2 4.5-3.2 4.5 0v3"/></svg>LinkedIn</a><a href="https://github.com/justinleongzh-dms"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>GitHub</a></div>
+<p class="thanks">An undergraduate in the lab helps run the sessions at the robot.</p></div></div></section>
+</main>
+
+<footer><div class="w"><div class="foot"><div><a class="logo" href="https://yesselmanlab.com" aria-label="Yesselman Lab website"><img class="d" src="m/logo_dark.svg" alt="Yesselman Lab"><img class="l" src="m/logo_light.svg" alt="Yesselman Lab"></a><p>We design and study RNA at the University of Nebraska–Lincoln. Principal investigator: Joe Yesselman.</p></div>
+<div><h3>This page</h3><ul class="cols"><li><a href="#project">Project</a></li><li><a href="#walk">3D lab</a></li><li><a href="#steps">Steps</a></li><li><a href="#ran">Progress</a></li><li><a href="#broke">Fixes</a></li><li><a href="#next">Next</a></li><li><a href="#line">The line</a></li><li><a href="#film">Film</a></li></ul></div>
+<div><h3>The lab</h3><ul><li><a href="https://yesselmanlab.com">yesselmanlab.com</a></li><li><a href="https://yesselmanlab.github.io/yesselman-lab-guide/">Training guide for new members</a></li></ul></div>
+<div><h3>Justin Leong</h3><ul><li><a href="https://justinleongzh-dms.github.io">Website</a></li><li><a href="mailto:jleong3@huskers.unl.edu">Email</a></li></ul></div></div>
+<div class="end"><span>© 2026 Justin Leong, Yesselman Lab</span><a href="#top">Back to top</a></div></div></footer>
+<script src="site.js"></script></body></html>
